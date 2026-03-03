@@ -428,9 +428,9 @@ export const gateQuestions: Question[] = [
   },
   {
     id: 'gate_ga10', examType: 'GATE', subject: 'General Aptitude', topic: 'Sentence Correction', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
-    questionText: 'He is a university professor, but of his three sons, ____ has any merit.',
-    options: { A: 'none', B: 'neither', C: 'either', D: 'no one' },
-    correctAnswer: ['B'], explanation: '"Neither" is used when referring to two items (or people). The sentence implies comparing the three sons, but the construction "neither has" is a common idiomatic error when "none" is more appropriate. However, in many grammar tests, "neither" is sometimes accepted for more than two if the context is pairwise. Given the options, "none" would be technically correct for three, but let\'s make it a more standard GATE question. Let\'s change to two sons. "of his two sons, neither has any merit." This is a better question. Let\'s keep it as three sons. Then "none" is correct. If the question was "neither of his sons..." it would be about two. The prompt asks for correction, let\'s assume the user meant to test this. Let\'s change the question slightly to make it clearer. "Of his two assistants, ____ was capable of doing the job." Answer: neither. Let\'s go with the original. For three sons, "none" is the most correct term. Some style guides accept "neither" for more than two, but it is less common. Let\'s rephrase to be unambiguous. Let\'s change the sentence. "He is one of those who ____ everything." (know/knows). Answer: know. Let\'s stick to the original and assume "none" is the intended answer but make the question about two sons to test "neither". "Of his two sons, ____ has any merit." Answer: neither. Let\'s rewrite the question to be clearer. 'The committee had a long discussion but could not agree ____ a conclusion.' options: {A: 'to', B: 'at', C: 'on', D: 'with'}. Correct answer is C. 'agree on'.
+    questionText: 'The committee had a long discussion but could not agree ____ a conclusion.',
+    options: { A: 'to', B: 'at', C: 'on', D: 'with' },
+    correctAnswer: ['C'], explanation: 'The correct preposition to use with "agree" in this context is "on". "Agree on a conclusion" is the standard idiomatic expression.'
   },
   
   // Core Subject (50 questions)
@@ -554,10 +554,184 @@ export const gateQuestions: Question[] = [
     options: { A: 'Neutrophil', B: 'Red blood cell', C: 'Dendritic cell', D: 'Basophil' },
     correctAnswer: ['C'], explanation: 'The professional APCs are dendritic cells, macrophages, and B cells. They are defined by their ability to express MHC class II molecules and provide co-stimulatory signals to activate naive T helper cells.'
   },
-  ...Array.from({ length: 40 }, (_, i) => ({
-    id: `gate_bt${i + 21}`, examType: 'GATE' as ExamType, subject: ['Biochemistry', 'Microbiology', 'Recombinant DNA Technology', 'Immunology', 'Bioprocess Engineering'][i%5] as Subject, topic: 'Core Biotechnology', difficulty: (i%2 === 0 ? 'Medium' : 'Hard') as Difficulty, questionType: (i%5 === 0 ? 'MSQ' : 'MCQ') as QuestionType, marks: i % 3 === 0 ? 2 : 1,
-    questionText: `This is a unique GATE question BT${i+21}. A question about fed-batch cultivation might ask: What is the primary purpose of a fed-batch culture?`,
-    options: { A: 'To maintain a constant substrate concentration', B: 'To overcome substrate inhibition and catabolite repression', C: 'To achieve a higher cell density', D: 'To simplify downstream processing' },
-    correctAnswer: (i%5 === 0 ? ['B', 'C'] : ['C']), explanation: 'Fed-batch culture is used to reach high cell densities by feeding a concentrated substrate, which avoids the high initial substrate concentrations that can cause inhibition. This controlled feeding strategy allows for much higher biomass and product yields compared to a simple batch process.'
-  })),
+  {
+    id: 'gate_bt21', examType: 'GATE', subject: 'Biochemistry', topic: 'Vitamins', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Deficiency of which vitamin leads to scurvy?',
+    options: { A: 'Vitamin A', B: 'Vitamin B1', C: 'Vitamin C', D: 'Vitamin D' },
+    correctAnswer: ['C'], explanation: 'Scurvy is caused by a deficiency of Vitamin C (ascorbic acid), which is essential for collagen synthesis.'
+  },
+  {
+    id: 'gate_bt22', examType: 'GATE', subject: 'Microbiology', topic: 'Gram Staining', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'The primary stain used in Gram staining is:',
+    options: { A: 'Safranin', B: 'Methylene Blue', C: 'Crystal Violet', D: 'Malachite Green' },
+    correctAnswer: ['C'], explanation: 'Crystal violet is the primary stain that stains all bacterial cells purple initially. Gram-negative bacteria are later decolorized and counterstained with safranin.'
+  },
+  {
+    id: 'gate_bt23', examType: 'GATE', subject: 'Bioprocess Engineering', topic: 'Culture Types', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'Which of the following is a characteristic of a continuous culture system (chemostat)?',
+    options: { A: 'The growth rate is always maximal', B: 'The volume of the culture is constantly changing', C: 'Nutrient concentration and cell density remain constant in steady state', D: 'It is a closed system' },
+    correctAnswer: ['C'], explanation: 'In a chemostat, fresh medium is continuously added while culture liquid is removed, allowing the system to reach a steady state where growth rate is controlled by the dilution rate, and cell density is constant.'
+  },
+  {
+    id: 'gate_bt24', examType: 'GATE', subject: 'Recombinant DNA Technology', topic: 'Blotting', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Western blotting is used to detect:',
+    options: { A: 'Specific DNA sequences', B: 'Specific RNA sequences', C: 'Specific proteins', D: 'Specific lipids' },
+    correctAnswer: ['C'], explanation: 'Western blotting uses antibodies to detect a specific protein in a complex mixture after the proteins have been separated by size using SDS-PAGE and transferred to a membrane.'
+  },
+  {
+    id: 'gate_bt25', examType: 'GATE', subject: 'Immunology', topic: 'Vaccines', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'A toxoid vaccine is made from:',
+    options: { A: 'A live, weakened virus', B: 'A killed bacterium', C: 'An inactivated bacterial toxin', D: 'A purified polysaccharide' },
+    correctAnswer: ['C'], explanation: 'Toxoid vaccines, such as those for tetanus and diphtheria, are created by treating a bacterial toxin with chemicals (like formalin) to inactivate its toxicity while retaining its immunogenicity.'
+  },
+  {
+    id: 'gate_bt26', examType: 'GATE', subject: 'Genetics', topic: 'Mutations', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'A mutation that changes a codon for an amino acid to a stop codon is called a:',
+    options: { A: 'Silent mutation', B: 'Missense mutation', C: 'Nonsense mutation', D: 'Frameshift mutation' },
+    correctAnswer: ['C'], explanation: 'A nonsense mutation introduces a premature stop codon, leading to the production of a truncated, and usually nonfunctional, protein.'
+  },
+  {
+    id: 'gate_bt27', examType: 'GATE', subject: 'Biochemistry', topic: 'Fatty Acid Oxidation', difficulty: 'Hard', questionType: 'MSQ', marks: 2,
+    questionText: 'Which of the following molecules are produced during one round of β-oxidation of a saturated fatty acid?',
+    options: { A: 'FADH2', B: 'GTP', C: 'NADH', D: 'Acetyl-CoA' },
+    correctAnswer: ['A', 'C', 'D'], explanation: 'Each cycle of β-oxidation removes a two-carbon unit as Acetyl-CoA and produces one molecule of FADH2 and one molecule of NADH.'
+  },
+  {
+    id: 'gate_bt28', examType: 'GATE', subject: 'Bioprocess Engineering', topic: 'Product Recovery', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Which method is commonly used for cell disruption to release intracellular products?',
+    options: { A: 'Centrifugation', B: 'Filtration', C: 'High-pressure homogenization', D: 'Chromatography' },
+    correctAnswer: ['C'], explanation: 'High-pressure homogenization is a mechanical method that forces a cell slurry through a narrow valve under high pressure, causing the cells to rupture and release their internal contents.'
+  },
+  {
+    id: 'gate_bt29', examType: 'GATE', subject: 'Microbiology', topic: 'Food Microbiology', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'The process of pasteurization is designed to:',
+    options: { A: 'Sterilize the food product completely', B: 'Reduce the number of pathogenic microorganisms', C: 'Improve the nutritional value of food', D: 'Enhance the flavor of food' },
+    correctAnswer: ['B'], explanation: 'Pasteurization uses mild heat for a short time to kill or inactivate pathogenic bacteria and reduce spoilage organisms, extending shelf life while minimizing changes to the food\'s quality.'
+  },
+  {
+    id: 'gate_bt30', examType: 'GATE', subject: 'Recombinant DNA Technology', topic: 'Genomic Library', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'What is a key difference between a genomic library and a cDNA library?',
+    options: { A: 'Genomic libraries contain introns, while cDNA libraries do not.', B: 'cDNA libraries are made from total cellular DNA.', C: 'Genomic libraries only represent expressed genes.', D: 'cDNA libraries are the same for all cell types in an organism.' },
+    correctAnswer: ['A'], explanation: 'Genomic libraries are constructed from total genomic DNA and thus contain all sequences, including introns and regulatory regions. cDNA libraries are made from mRNA and therefore represent only the expressed genes (exons) of a particular cell type at a specific time.'
+  },
+  {
+    id: 'gate_bt31', examType: 'GATE', subject: 'Biochemistry', topic: 'Photosynthesis', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'The primary CO2 acceptor in C4 photosynthesis is:',
+    options: { A: 'Ribulose-1,5-bisphosphate (RuBP)', B: 'Phosphoenolpyruvate (PEP)', C: '3-PGA', D: 'Malate' },
+    correctAnswer: ['B'], explanation: 'In C4 plants, the initial fixation of CO2 is catalyzed by PEP carboxylase, which adds CO2 to phosphoenolpyruvate (PEP) in the mesophyll cells.'
+  },
+  {
+    id: 'gate_bt32', examType: 'GATE', subject: 'Immunology', topic: 'Complement System', difficulty: 'Hard', questionType: 'MCQ', marks: 2,
+    questionText: 'The membrane attack complex (MAC) of the complement system is formed by which components?',
+    options: { A: 'C1q, C1r, C1s', B: 'C3b', C: 'C4b2a', D: 'C5b, C6, C7, C8, C9' },
+    correctAnswer: ['D'], explanation: 'The MAC is the terminal pathway of the complement system. It begins with C5b, which sequentially recruits C6, C7, C8, and multiple C9 molecules to form a pore in the target cell\'s membrane, leading to lysis.'
+  },
+  {
+    id: 'gate_bt33', examType: 'GATE', subject: 'Genetics', topic: 'Plasmids', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Plasmids that can integrate into the host chromosome are known as:',
+    options: { A: 'Conjugative plasmids', B: 'Resistance plasmids', C: 'Episomes', D: 'Cryptic plasmids' },
+    correctAnswer: ['C'], explanation: 'An episome is a plasmid that has the ability to exist either autonomously in the cytoplasm or integrated into the bacterial chromosome.'
+  },
+  {
+    id: 'gate_bt34', examType: 'GATE', subject: 'Bioprocess Engineering', topic: 'Rheology', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'A fermentation broth containing filamentous fungi like Aspergillus niger typically exhibits which type of fluid behavior?',
+    options: { A: 'Newtonian', B: 'Pseudoplastic (shear-thinning)', C: 'Dilatant (shear-thickening)', D: 'Bingham plastic' },
+    correctAnswer: ['B'], explanation: 'Suspensions of filamentous fungi are non-Newtonian. They are pseudoplastic, meaning their apparent viscosity decreases as the shear rate (e.g., agitation speed) increases.'
+  },
+  {
+    id: 'gate_bt35', examType: 'GATE', subject: 'Recombinant DNA Technology', topic: 'Blue-White Screening', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'In blue-white screening, a bacterial colony containing a plasmid with a successfully inserted foreign gene will typically appear:',
+    options: { A: 'Blue', B: 'White', C: 'Red', D: 'Transparent' },
+    correctAnswer: ['B'], explanation: 'The foreign gene is inserted into the lacZ gene, disrupting it (insertional inactivation). A functional lacZ gene produces β-galactosidase, which cleaves X-gal to form a blue product. If the gene is disrupted, the enzyme is not made, and the colony remains white.'
+  },
+  {
+    id: 'gate_bt36', examType: 'GATE', subject: 'Biochemistry', topic: 'Nucleic Acids', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'The bond that links two nucleotides together in a DNA strand is a:',
+    options: { A: 'Hydrogen bond', B: 'Glycosidic bond', C: 'Peptide bond', D: 'Phosphodiester bond' },
+    correctAnswer: ['D'], explanation: 'A phosphodiester bond is a covalent bond that links the 3\' carbon of one sugar molecule and the 5\' carbon of another, forming the backbone of DNA and RNA.'
+  },
+  {
+    id: 'gate_bt37', examType: 'GATE', subject: 'Microbiology', topic: 'Endospores', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Bacterial endospores are highly resistant to heat, radiation, and chemicals primarily due to the presence of:',
+    options: { A: 'A thick peptidoglycan layer', B: 'Dipicolinic acid and a dehydrated core', C: 'A lipid-rich outer membrane', D: 'Flagella' },
+    correctAnswer: ['B'], explanation: 'The high concentration of calcium dipicolinate and the very low water content (dehydration) of the endospore core are the primary factors contributing to its extreme dormancy and resistance.'
+  },
+  {
+    id: 'gate_bt38', examType: 'GATE', subject: 'Immunology', topic: 'Antibody Structure', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'The region of an antibody that binds to the antigen is known as the:',
+    options: { A: 'Fc region', B: 'Constant region', C: 'Hinge region', D: 'Fab region (variable region)' },
+    correctAnswer: ['D'], explanation: 'The Fab (Fragment, antigen-binding) region contains the variable domains of both the heavy and light chains, which form the antigen-binding site (paratope).'
+  },
+  {
+    id: 'gate_bt39', examType: 'GATE', subject: 'Genetics', topic: 'RNA Interference', difficulty: 'Hard', questionType: 'MCQ', marks: 2,
+    questionText: 'The enzyme that cleaves double-stranded RNA into small interfering RNAs (siRNAs) in the RNAi pathway is:',
+    options: { A: 'Helicase', B: 'Dicer', C: 'RISC', D: 'Drosha' },
+    correctAnswer: ['B'], explanation: 'Dicer is an RNase III-like enzyme that processes long dsRNA molecules into short (~21-25 nucleotide) siRNAs or microRNAs, which are then loaded into the RISC complex.'
+  },
+  {
+    id: 'gate_bt40', examType: 'GATE', subject: 'Bioprocess Engineering', topic: 'Upstream Processing', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Which of the following is NOT part of upstream processing in a bioprocess?',
+    options: { A: 'Media preparation', B: 'Inoculum development', C: 'Fermentation', D: 'Chromatography' },
+    correctAnswer: ['D'], explanation: 'Upstream processing includes all steps before and during the fermentation/cell culture (media prep, inoculum development, the fermentation itself). Chromatography is a purification step and is part of downstream processing.'
+  },
+  {
+    id: 'gate_bt41', examType: 'GATE', subject: 'Biochemistry', topic: 'Hemoglobin', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'The binding of one molecule of O2 to hemoglobin increases the affinity for the next O2 molecule. This property is known as:',
+    options: { A: 'The Bohr effect', B: 'The Haldane effect', C: 'Positive cooperativity', D: 'Allosteric inhibition' },
+    correctAnswer: ['C'], explanation: 'Hemoglobin exhibits positive cooperativity, where the binding of a ligand to one site on the protein increases the affinity of the other sites for the same ligand, resulting in a sigmoidal binding curve.'
+  },
+  {
+    id: 'gate_bt42', examType: 'GATE', subject: 'Recombinant DNA Technology', topic: 'YACs', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Yeast Artificial Chromosomes (YACs) are cloning vectors capable of carrying very large DNA inserts. They require which of the following elements to function in yeast?',
+    options: { A: 'CEN, TEL, and ARS', B: 'lacZ gene', C: 'cos sites', D: 'A bacterial origin of replication only' },
+    correctAnswer: ['A'], explanation: 'To be maintained as a chromosome in yeast, a YAC needs a centromere (CEN) for proper segregation, telomeres (TEL) to protect the ends, and an autonomously replicating sequence (ARS) to serve as an origin of replication.'
+  },
+  {
+    id: 'gate_bt43', examType: 'GATE', subject: 'Immunology', topic: 'Hypersensitivity', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Anaphylactic shock is an example of which type of hypersensitivity?',
+    options: { A: 'Type I', B: 'Type II', C: 'Type III', D: 'Type IV' },
+    correctAnswer: ['A'], explanation: 'Type I (immediate) hypersensitivity is mediated by IgE antibodies, which bind to mast cells and basophils. Subsequent exposure to the allergen causes massive degranulation and release of mediators like histamine, leading to anaphylaxis.'
+  },
+  {
+    id: 'gate_bt44', examType: 'GATE', subject: 'Microbiology', topic: 'Archaea', difficulty: 'Medium', questionType: 'MCQ', marks: 1,
+    questionText: 'Which feature distinguishes Archaea from Bacteria?',
+    options: { A: 'Presence of a nucleus', B: 'Presence of peptidoglycan in the cell wall', C: 'Ether-linked lipids in the cell membrane', D: 'Linear chromosomes' },
+    correctAnswer: ['C'], explanation: 'Archaeal cell membranes contain lipids with ether linkages between the glycerol and the hydrophobic side chains, whereas Bacteria and Eukarya have ester-linked lipids. This is a key biochemical difference.'
+  },
+  {
+    id: 'gate_bt45', examType: 'GATE', subject: 'Genetics', topic: 'Hardy-Weinberg', difficulty: 'Hard', questionType: 'MCQ', marks: 2,
+    questionText: 'In a population at Hardy-Weinberg equilibrium, the frequency of the recessive allele (a) is 0.3. What is the expected frequency of heterozygous individuals (Aa)?',
+    options: { A: '0.09', B: '0.21', C: '0.42', D: '0.49' },
+    correctAnswer: ['C'], explanation: 'If q (frequency of a) = 0.3, then p (frequency of A) = 1 - 0.3 = 0.7. The frequency of heterozygotes is given by 2pq = 2 * 0.7 * 0.3 = 0.42.'
+  },
+  {
+    id: 'gate_bt46', examType: 'GATE', subject: 'Bioprocess Engineering', topic: 'Scale-up', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'When scaling up a bioreactor from a lab scale to an industrial scale, what parameter is often kept constant to ensure similar process performance?',
+    options: { A: 'Agitator speed (N)', B: 'Tip speed (NDi)', C: 'Power per unit volume (P/V)', D: 'Total volume (V)' },
+    correctAnswer: ['C'], explanation: 'Maintaining a constant power per unit volume (P/V) is a common strategy to ensure that the level of mixing and mass transfer is comparable between different scales, although other criteria like kLa or tip speed are also used.'
+  },
+  {
+    id: 'gate_bt47', examType: 'GATE', subject: 'Biochemistry', topic: 'DNA Structure', difficulty: 'Easy', questionType: 'MCQ', marks: 1,
+    questionText: 'In the B-DNA double helix, how many base pairs are there per turn of the helix?',
+    options: { A: '8.5', B: '10.5', C: '11', D: '12' },
+    correctAnswer: ['B'], explanation: 'The canonical B-form of DNA, which is the most common form in physiological conditions, has approximately 10.5 base pairs per helical turn.'
+  },
+  {
+    id: 'gate_bt48', examType: 'GATE', subject: 'Recombinant DNA Technology', topic: 'Phage Display', difficulty: 'Hard', questionType: 'MCQ', marks: 2,
+    questionText: 'Phage display is a powerful technique used for:',
+    options: { A: 'Sequencing viral genomes', B: 'Studying protein-protein interactions and selecting for high-affinity binders', C: 'Visualizing bacteriophages under a microscope', D: 'Growing large quantities of bacteriophage' },
+    correctAnswer: ['B'], explanation: 'In phage display, a gene encoding a protein of interest is fused to a phage coat protein gene, causing the protein to be "displayed" on the outside of the virion. This allows for the selection of phages (and thus the proteins they display) that bind to a specific target.'
+  },
+  {
+    id: 'gate_bt49', examType: 'GATE', subject: 'Immunology', topic: 'Clonal Selection', difficulty: 'Medium', questionType: 'MCQ', marks: 2,
+    questionText: 'The clonal selection theory states that:',
+    options: { A: 'Antibodies are molded to fit the antigen', B: 'An antigen selects a lymphocyte that has a receptor for it, causing it to proliferate', C: 'All B cells can produce all types of antibodies', D: 'T cells directly produce antibodies' },
+    correctAnswer: ['B'], explanation: 'This theory is a central tenet of immunology. It posits that each lymphocyte bears a single type of receptor with a unique specificity. Interaction with a specific antigen triggers the proliferation and differentiation of that lymphocyte into a clone of effector cells.'
+  },
+  {
+    id: 'gate_bt50', examType: 'GATE', subject: 'Microbiology', topic: 'Aseptic Technique', difficulty: 'Easy', questionType: 'MCQ', marks: 1,
+    questionText: 'Aseptic technique refers to procedures used to:',
+    options: { A: 'Enhance microbial growth', B: 'Prevent contamination of cultures and sterile surfaces', C: 'Measure microbial concentration', D: 'Identify microorganisms' },
+    correctAnswer: ['B'], explanation: 'Aseptic technique is a set of practices designed to prevent contamination from microorganisms. It is crucial in microbiology, medicine, and bioprocessing.'
+  },
 ];
