@@ -3,7 +3,6 @@ import {
   ClipboardList,
   FileText,
   Bot,
-  Settings,
   ChevronRight,
   ChevronLeft,
   Lightbulb,
@@ -40,7 +39,7 @@ export const Icons = {
     >
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       <path d="M12 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
-      <path d="M12 12.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" />
+      <path d="M12 12.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0 5z" />
     </svg>
   ),
   google: (props: React.SVGProps<SVGSVGElement>) => (
@@ -54,7 +53,6 @@ export const Icons = {
   practice: ClipboardList,
   exam: FileText,
   assistant: Bot,
-  settings: Settings,
   right: ChevronRight,
   left: ChevronLeft,
   lightbulb: Lightbulb,

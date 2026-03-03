@@ -82,18 +82,6 @@ export function AppSidebar() {
       <SidebarFooter className="p-2">
         <Separator className="mb-2" />
         <SidebarMenu>
-           <SidebarMenuItem>
-            <Link href="/settings" passHref>
-              <SidebarMenuButton
-                isActive={pathname.startsWith('/settings')}
-                className="w-full justify-start"
-                tooltip="Settings"
-              >
-                <Icons.settings className="h-5 w-5" />
-                <span>Settings</span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleLogout}
