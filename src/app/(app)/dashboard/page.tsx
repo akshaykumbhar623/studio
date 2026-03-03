@@ -1,14 +1,20 @@
+'use client';
+
 import { StatsCards } from '@/components/dashboard/stats-cards';
 import { PerformanceChart } from '@/components/dashboard/performance-chart';
 import { SubjectBreakdown } from '@/components/dashboard/subject-breakdown';
 import { RecentActivity } from '@/components/dashboard/recent-activity';
-import { mockAnalyticsData, mockRecentActivity, mockUser } from '@/lib/data';
+import { mockAnalyticsData, mockRecentActivity } from '@/lib/data';
+import { useUser } from '@/firebase';
 
 export default function DashboardPage() {
+  const { user } = useUser();
+  const userName = user?.displayName || user?.email?.split('@')[0] || 'User';
+
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Welcome back, {mockUser.name.split(' ')[0]}!</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Welcome back, {userName}!</h1>
         <p className="text-muted-foreground">Here's a summary of your progress. Keep up the great work.</p>
       </div>
 

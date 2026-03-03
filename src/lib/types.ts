@@ -20,14 +20,6 @@ export interface Question {
   explanation: string;
 }
 
-export interface User {
-  uid: string;
-  name: string;
-  email: string;
-  examPreference: ExamType;
-  avatarUrl: string;
-}
-
 export interface AnalyticsData {
   totalTests: number;
   averageAccuracy: number;

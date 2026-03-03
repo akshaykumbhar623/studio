@@ -1,12 +1,4 @@
-import type { Question, AnalyticsData, User, RecentActivity, Subject } from './types';
-
-export const mockUser: User = {
-  uid: '12345',
-  name: 'Alex Doe',
-  email: 'alex.doe@example.com',
-  examPreference: 'CSIR',
-  avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100',
-};
+import type { Question, AnalyticsData, RecentActivity, Subject } from './types';
 
 export const mockQuestions: Question[] = [
   {
