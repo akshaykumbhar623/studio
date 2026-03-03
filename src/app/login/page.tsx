@@ -13,7 +13,7 @@ import { Icons } from "@/components/icons";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth, useUser } from "@/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { useEffect } from "react";
 
 const formSchema = z.object({
@@ -28,7 +28,7 @@ export default function LoginPage() {
   const { user, isUserLoading } = useUser();
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (!isUserLoading && user && user.emailVerified) {
       router.push('/dashboard');
     }
   }, [user, isUserLoading, router]);
@@ -43,8 +43,16 @@ export default function LoginPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
-      router.push('/dashboard');
+      const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
+
+      if (!userCredential.user.emailVerified) {
+        // Re-send verification email as a courtesy
+        await sendEmailVerification(userCredential.user);
+        await auth.signOut();
+        router.push(`/verify-email?email=${values.email}`);
+      } else {
+        router.push('/dashboard');
+      }
     } catch (error: any) {
       let description = "An unexpected error occurred.";
       if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
@@ -58,7 +66,7 @@ export default function LoginPage() {
     }
   }
 
-  if (isUserLoading || user) {
+  if (isUserLoading || (user && user.emailVerified)) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
         <Icons.logo className="h-12 w-12 animate-spin text-primary" />

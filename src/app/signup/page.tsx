@@ -13,7 +13,7 @@ import { Icons } from "@/components/icons";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth, useUser } from "@/firebase";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 import { useEffect } from "react";
 
 const formSchema = z.object({
@@ -45,8 +45,16 @@ export default function SignupPage() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      await createUserWithEmailAndPassword(auth, values.email, values.password);
-      router.push('/dashboard');
+      const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      await sendEmailVerification(userCredential.user);
+      await auth.signOut();
+      
+      toast({
+        title: "Verification Email Sent",
+        description: `Please check ${values.email} to verify your account.`,
+      });
+
+      router.push(`/verify-email?email=${values.email}`);
     } catch (error: any) {
       let description = "An unexpected error occurred.";
       if (error.code === 'auth/email-already-in-use') {

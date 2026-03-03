@@ -4,21 +4,35 @@ import { AppSidebar } from '@/components/layout/app-sidebar';
 import { SidebarInset, SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
-import { useUser } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, isUserLoading } = useUser();
+  const auth = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (!isUserLoading && !user) {
+    if (isUserLoading) {
+      return; // Wait for user state to be determined
+    }
+
+    if (!user) {
+      router.push('/login');
+      return;
+    }
+
+    // This is a fallback. If a logged-in but unverified user reaches
+    // this layout, sign them out and redirect to login.
+    if (!user.emailVerified) {
+      auth.signOut();
       router.push('/login');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, router, auth]);
 
-  if (isUserLoading || !user) {
+  // Show a loading screen while user state is loading or if the user is not verified yet
+  if (isUserLoading || !user || !user.emailVerified) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
         <Icons.logo className="h-12 w-12 animate-spin text-primary" />

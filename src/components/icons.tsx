@@ -16,6 +16,7 @@ import {
   CheckCircle2,
   XCircle,
   Menu,
+  Mail,
 } from 'lucide-react';
 
 export const Icons = {
@@ -52,4 +53,5 @@ export const Icons = {
   checkCircle: CheckCircle2,
   xCircle: XCircle,
   menu: Menu,
+  mail: Mail,
 };
