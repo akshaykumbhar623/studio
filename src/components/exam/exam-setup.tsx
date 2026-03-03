@@ -15,15 +15,15 @@ const exams = [
     type: 'CSIR',
     title: 'CSIR NET Lifescience',
     description: 'A full-length mock test simulating the CSIR NET exam pattern.',
-    duration: '120 mins',
-    questions: '10',
+    duration: '180 mins',
+    questions: '60',
   },
   {
     type: 'GATE',
     title: 'GATE Biotechnology',
     description: 'A full-length mock test based on the GATE Biotechnology syllabus.',
     duration: '180 mins',
-    questions: '10',
+    questions: '60',
   },
 ];
 

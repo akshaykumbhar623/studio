@@ -2,8 +2,10 @@ import type { Timestamp } from 'firebase/firestore';
 
 export type ExamType = "CSIR" | "GATE";
 export type Difficulty = "Easy" | "Medium" | "Hard";
-export type Subject = "Biochemistry" | "Cell Biology" | "Genetics" | "Immunology";
-export type QuestionTopic = "Enzymes" | "Cell Cycle" | "Mendelian Genetics" | "Antibodies";
+export type Subject = "Biochemistry" | "Cell Biology" | "Genetics" | "Immunology" | "Microbiology" | "Plant Sciences" | "Animal Physiology";
+export type QuestionTopic = string; // More flexible topic
+export type QuestionType = "MCQ" | "MSQ"; // Multiple Choice, Multiple Select
+export type QuestionPart = "A" | "B" | "C"; // For CSIR
 
 export interface Question {
   id: string;
@@ -12,13 +14,16 @@ export interface Question {
   topic: QuestionTopic;
   difficulty: Difficulty;
   questionText: string;
+  questionType: QuestionType;
+  part?: QuestionPart; // Optional, for CSIR
+  marks: number;
   options: {
     A: string;
     B: string;
     C: string;
     D: string;
   };
-  correctAnswer: "A" | "B" | "C" | "D";
+  correctAnswer: string[]; // Always an array, e.g., ["A"] for MCQ, ["A", "C"] for MSQ
   explanation: string;
 }
 

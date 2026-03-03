@@ -6,36 +6,44 @@ import { ExamSetup } from '@/components/exam/exam-setup';
 import { ExamSession } from '@/components/exam/exam-session';
 import { ExamResults } from '@/components/exam/exam-results';
 import { csirQuestions, gateQuestions } from '@/lib/exam-data';
+import { sample } from 'lodash';
 
 export interface ExamConfig {
   examType: ExamType;
 }
 
-export interface ExamResult {
-  score: number;
-  total: number;
-  timeTaken: number; // in seconds
+export interface DetailedExamResult {
+  questions: Question[];
+  answers: Record<string, string[]>;
+  timeTaken: number;
   examType: ExamType;
+}
+
+// Helper to shuffle array and take n items
+function shuffleAndTake<T>(arr: T[], num: number): T[] {
+  const shuffled = [...arr].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, num);
 }
 
 export default function ExamPage() {
   const [examConfig, setExamConfig] = useState<ExamConfig | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [results, setResults] = useState<ExamResult | null>(null);
+  const [results, setResults] = useState<DetailedExamResult | null>(null);
 
   const handleStartExam = (config: ExamConfig) => {
     setResults(null);
     setExamConfig(config);
+    // Shuffle and pick 60 questions for the selected exam
     if (config.examType === 'CSIR') {
-      setQuestions(csirQuestions);
+      setQuestions(shuffleAndTake(csirQuestions, 60));
     } else {
-      setQuestions(gateQuestions);
+      setQuestions(shuffleAndTake(gateQuestions, 60));
     }
   };
 
-  const handleFinishExam = (score: number, timeTaken: number) => {
+  const handleFinishExam = (answers: Record<string, string[]>, timeTaken: number) => {
     if (!examConfig) return;
-    setResults({ score, total: questions.length, timeTaken, examType: examConfig.examType });
+    setResults({ questions, answers, timeTaken, examType: examConfig.examType });
     setExamConfig(null); // Go to results screen
     setQuestions([]);
   };
@@ -50,7 +58,7 @@ export default function ExamPage() {
     return <ExamResults results={results} onRestart={handleRestart} />;
   }
 
-  if (examConfig) {
+  if (examConfig && questions.length > 0) {
     return <ExamSession examType={examConfig.examType} questions={questions} onFinish={handleFinishExam} />;
   }
 
