@@ -1,200 +1,37 @@
-/**
- * This ruleset enforces a security model for the BioRanker application that combines
- * strict user-ownership for private data with role-based access for shared, public content.
- *
- * Core Philosophy:
- * - User data is private: All data directly related to a user's activity (profiles, test
- *   attempts, analytics) is owned by and accessible only to that user.
- * - Content is managed by Admins: Global content like questions and test templates are
- *   readable by all authenticated students but can only be created, modified, or deleted
- *   by users with an administrative role.
- * - Role-Based Access Control (RBAC): A dedicated '/admin_roles' collection manages
- *   administrator privileges, decoupling authorization from user profile data.
- *
- * Data Structure:
- * - /users/{userId}/...: All private user data is nested under this path, leveraging
- *   path-based security for clear and performant ownership checks.
- * - /questions, /tests: Top-level collections for public-read, admin-write content.
- *   This structural segregation allows for efficient and secure client-side queries.
- * - /reports: A top-level collection for user-submitted content. It uses a denormalized
- *   'userId' field on each document to enforce ownership for individual reports, while
- *   granting admins global access.
- * - /admin_roles: A simple lookup collection containing admin UIDs, used by other
- *   rules to verify administrative privileges.
- *
- * Key Security Decisions:
- * - Disallow User Listing: It is not possible to list the documents in the top-level
- *   '/users' collection, protecting user privacy.
- * - Denormalization for Authorization: Instead of costly cross-document `get()` calls,
- *   authorization-critical data (like the `userId` on a Report) is denormalized
- *   directly onto the document being secured.
- * - Secure Queries (QAP): Rules are structured to support Firestore's "rules are not
- *   filters" principle. Public collections are broadly readable, and private collections
- *   are secured by path, ensuring list operations are both secure and performant.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper functions for reusable logic
-    // ------------------------------------
-
-    /**
-     * Checks if the user is signed in.
-     */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * Checks if the requesting user's UID matches the provided userId.
-     * Used for ownership-based access control.
-     */
     function isOwner(userId) {
       return request.auth.uid == userId;
     }
 
-    /**
-     * Checks if a document exists AND the requesting user is the owner.
-     * CRITICAL for preventing modifications to non-existent documents.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && resource != null;
-    }
-
-    /**
-     * Checks if the requesting user has an admin role by looking for their
-     * UID in the dedicated admin_roles collection.
-     */
-    function isAdmin() {
-      return exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid));
-    }
-
-    // Collection Rules
-    // =====================================================================
-
-    /**
-     * @description Manages user profile data. Users can create their own profile,
-     *              read and update it, but cannot delete it. User listing is disabled.
-     * @path /users/{userId}
-     * @allow (create) An authenticated user creating their own user document.
-     * @deny (create) A user trying to create a profile for someone else.
-     * @principle A user's root document can only be managed by the user themselves.
-     */
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if false; // Disallow listing all users for privacy.
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id && request.resource.data.role == resource.data.role;
-      allow delete: if isExistingOwner(userId);
+      allow list: if false; 
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if isOwner(userId);
     }
 
-    /**
-     * @description Stores test attempt history for each user. Access is strictly
-     *              limited to the user who owns the data.
-     * @path /users/{userId}/testAttempts/{testAttemptId}
-     * @allow (create) A user creating a new test attempt for themselves.
-     * @deny (get) A user trying to read another user's test attempts.
-     * @principle Restricts access to a user's own data tree using path-based security.
-     */
-    match /users/{userId}/testAttempts/{testAttemptId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner(userId);
+    match /users/{userId}/folders/{folderId} {
+      allow read, write: if isOwner(userId);
+    }
+    
+    match /users/{userId}/files/{fileId} {
+      allow read, write: if isOwner(userId);
     }
 
-    /**
-     * @description Stores the results for each individual question in a test attempt.
-     *              Inherits ownership from the parent user document.
-     * @path /users/{userId}/testAttempts/{testAttemptId}/attemptQuestionResults/{resultId}
-     * @allow (get) A user reading the results of a question from their own test attempt.
-     * @deny (list) A user trying to list question results from another user's attempt.
-     * @principle Enforces inherited ownership from an ancestral path segment.
-     */
-    match /users/{userId}/testAttempts/{testAttemptId}/attemptQuestionResults/{resultId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.testAttemptId == testAttemptId;
-      allow update: if isExistingOwner(userId) && request.resource.data.testAttemptId == resource.data.testAttemptId;
-      allow delete: if isExistingOwner(userId);
+    match /users/{userId}/notes/{noteId} {
+      allow read, write: if isOwner(userId);
     }
 
-    /**
-     * @description Stores a user's aggregated analytics. This is a 1-to-1 relationship
-     *              with the user, and only the owner can manage their data.
-     * @path /users/{userId}/analytics/{analyticsId}
-     * @allow (create) A user creating their own analytics document.
-     * @deny (update) A user trying to modify another user's analytics.
-     * @principle Restricts access to a user's own data tree using path-based security.
-     */
-    match /users/{userId}/analytics/{analyticsId} {
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description A dedicated lookup collection to identify admins. Only other admins
-     *              can read or modify this collection.
-     * @path /admin_roles/{adminUid}
-     * @allow (get) An admin checking if another user is also an admin.
-     * @deny (create) A non-admin user trying to grant themselves admin privileges.
-     * @principle Centralizes role management for secure Role-Based Access Control (RBAC).
-     */
-    match /admin_roles/{adminUid} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
-    }
-
-    /**
-     * @description Stores all questions. Readable by any signed-in user, but only
-     *              writable by administrators.
-     * @path /questions/{questionId}
-     * @allow (list) A signed-in student fetching a list of questions for a quiz.
-     * @deny (create) A non-admin user trying to add a new question.
-     * @principle Segregates public-read content into its own collection for secure querying.
-     */
-    match /questions/{questionId} {
-      allow get, list: if isSignedIn();
-      allow create: if isAdmin();
-      allow update: if isAdmin() && resource != null;
-      allow delete: if isAdmin() && resource != null;
-    }
-
-    /**
-     * @description Stores test configurations/templates. Readable by any signed-in user,
-     *              but only writable by administrators.
-     * @path /tests/{testId}
-     * @allow (get) A signed-in student viewing the details of a mock exam.
-     * @deny (update) A non-admin user trying to change the duration of a test.
-     * @principle Segregates public-read content and restricts writes to admins.
-     */
-    match /tests/{testId} {
-      allow get, list: if isSignedIn();
-      allow create: if isAdmin() && request.resource.data.createdByUserId == request.auth.uid;
-      allow update: if isAdmin() && resource != null && request.resource.data.createdByUserId == resource.data.createdByUserId;
-      allow delete: if isAdmin() && resource != null;
-    }
-
-    /**
-     * @description Stores user-submitted reports. Users can create and manage their
-     *              own reports. Admins have full access to all reports.
-     * @path /reports/{reportId}
-     * @allow (create) A signed-in user submitting a bug report.
-     * @deny (get) A user trying to read a report submitted by another user.
-     * @deny (list) Non-admins cannot list reports to protect privacy.
-     * @principle Enforces document ownership for writes via a denormalized 'userId' field.
-     */
-    match /reports/{reportId} {
-      allow get: if (isOwner(resource.data.userId) || isAdmin()) && resource != null;
-      allow list: if isAdmin(); // Users cannot list all reports for security (QAP).
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if ((isOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId) || isAdmin()) && resource != null;
-      allow delete: if (isOwner(resource.data.userId) || isAdmin()) && resource != null;
+    match /users/{userId}/teamMembers/{memberId} {
+      allow read, write: if isOwner(userId);
     }
   }
 }

@@ -1,3 +1,5 @@
+import type { Timestamp } from 'firebase/firestore';
+
 export type ExamType = "CSIR" | "GATE";
 export type Difficulty = "Easy" | "Medium" | "Hard";
 export type Subject = "Biochemistry" | "Cell Biology" | "Genetics" | "Immunology";
@@ -20,19 +22,37 @@ export interface Question {
   explanation: string;
 }
 
-export interface AnalyticsData {
-  totalTests: number;
-  averageAccuracy: number;
-  strongestSubject: Subject;
-  weakestSubject: Subject;
-  performanceTrend: { date: string; score: number }[];
-  subjectBreakdown: { subject: Subject; correct: number; incorrect: number }[];
+export interface UserProfile {
+  displayName: string | null;
+  email: string | null;
+  plan: 'free' | 'premium';
+  createdAt: Timestamp;
 }
 
-export interface RecentActivity {
-  id: string;
-  type: 'quiz' | 'exam';
+export interface Folder {
+  name: string;
+  userId: string;
+  createdAt: Timestamp;
+}
+
+export interface File {
+  name: string;
+  userId: string;
+  folderId?: string;
+  size: number;
+  createdAt: Timestamp;
+}
+
+export interface Note {
   title: string;
-  score: number;
-  date: string;
+  content?: string;
+  userId: string;
+  createdAt: Timestamp;
+}
+
+export interface TeamMember {
+  name: string;
+  role?: string;
+  userId: string;
+  createdAt: Timestamp;
 }

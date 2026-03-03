@@ -12,8 +12,9 @@ import { Label } from "@/components/ui/label";
 import { Icons } from "@/components/icons";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth, useUser } from "@/firebase";
-import { createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { useAuth, useUser, useFirestore } from "@/firebase";
+import { createUserWithEmailAndPassword, sendEmailVerification, GoogleAuthProvider, signInWithPopup, getAdditionalUserInfo } from "firebase/auth";
+import { doc, setDoc, serverTimestamp, getDoc } from "firebase/firestore";
 import { useEffect } from "react";
 
 const formSchema = z.object({
@@ -26,6 +27,7 @@ export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const firestore = useFirestore();
   const { user, isUserLoading } = useUser();
 
   useEffect(() => {
@@ -46,6 +48,15 @@ export default function SignupPage() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
+      
+      const userDocRef = doc(firestore, "users", userCredential.user.uid);
+      await setDoc(userDocRef, {
+        displayName: values.fullName,
+        email: values.email,
+        plan: 'free',
+        createdAt: serverTimestamp(),
+      });
+
       await sendEmailVerification(userCredential.user);
       await auth.signOut();
       
@@ -72,7 +83,20 @@ export default function SignupPage() {
     form.clearErrors();
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+
+      const userDocRef = doc(firestore, "users", user.uid);
+      const userDoc = await getDoc(userDocRef);
+
+      if (!userDoc.exists()) {
+        await setDoc(userDocRef, {
+          displayName: user.displayName,
+          email: user.email,
+          plan: 'free',
+          createdAt: serverTimestamp(),
+        });
+      }
       // The useEffect will handle the redirect
     } catch (error: any) {
       if (error.code !== 'auth/popup-closed-by-user') {

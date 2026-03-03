@@ -1,4 +1,4 @@
-import type { Question, AnalyticsData, RecentActivity, Subject } from './types';
+import type { Question, Subject } from './types';
 
 export const mockQuestions: Question[] = [
   {
@@ -81,33 +81,6 @@ export const mockQuestions: Question[] = [
     correctAnswer: 'B',
     explanation: 'Km, the Michaelis constant, is a measure of the affinity of an enzyme for its substrate. It is defined as the substrate concentration at which the reaction velocity is 50% of the maximal velocity (Vmax).',
   },
-];
-
-export const mockAnalyticsData: AnalyticsData = {
-  totalTests: 12,
-  averageAccuracy: 78,
-  strongestSubject: 'Cell Biology',
-  weakestSubject: 'Genetics',
-  performanceTrend: [
-    { date: 'Jan', score: 65 },
-    { date: 'Feb', score: 70 },
-    { date: 'Mar', score: 68 },
-    { date: 'Apr', score: 75 },
-    { date: 'May', score: 78 },
-    { date: 'Jun', score: 82 },
-  ],
-  subjectBreakdown: [
-    { subject: 'Biochemistry', correct: 35, incorrect: 10 },
-    { subject: 'Cell Biology', correct: 45, incorrect: 5 },
-    { subject: 'Genetics', correct: 20, incorrect: 15 },
-    { subject: 'Immunology', correct: 30, incorrect: 8 },
-  ],
-};
-
-export const mockRecentActivity: RecentActivity[] = [
-  { id: 'act1', type: 'quiz', title: 'Biochemistry: Enzymes', score: 80, date: '2 days ago' },
-  { id: 'act2', type: 'exam', title: 'GATE Full Mock Test #3', score: 72, date: '5 days ago' },
-  { id: 'act3', type: 'quiz', title: 'Cell Biology: Cell Cycle', score: 90, date: '1 week ago' },
 ];
 
 export const availableSubjects: Subject[] = ["Biochemistry", "Cell Biology", "Genetics", "Immunology"];

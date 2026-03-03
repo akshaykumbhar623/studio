@@ -17,6 +17,12 @@ import {
   XCircle,
   Menu,
   Mail,
+  Folder,
+  File as FileIcon,
+  StickyNote,
+  UserPlus,
+  FolderPlus,
+  FilePlus
 } from 'lucide-react';
 
 export const Icons = {
@@ -61,4 +67,10 @@ export const Icons = {
   xCircle: XCircle,
   menu: Menu,
   mail: Mail,
+  folder: Folder,
+  file: FileIcon,
+  note: StickyNote,
+  addMember: UserPlus,
+  addFolder: FolderPlus,
+  addFile: FilePlus,
 };
