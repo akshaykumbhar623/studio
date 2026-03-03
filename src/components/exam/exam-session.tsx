@@ -136,7 +136,10 @@ export function ExamSession({ examType, questions, onFinish }: ExamSessionProps)
           <Card>
             <CardHeader>
               <h2 className="text-xl font-semibold">{currentQuestion.questionText}</h2>
-              <p className="text-sm text-muted-foreground">{currentQuestion.questionType} | {currentQuestion.marks} Marks</p>
+               <p className="text-sm text-muted-foreground">
+                {currentQuestion.part ? `Part ${currentQuestion.part} | ` : ''}
+                {currentQuestion.questionType} | {currentQuestion.marks} Marks
+              </p>
             </CardHeader>
             <CardContent>
               {currentQuestion.questionType === 'MCQ' ? (
@@ -199,8 +202,8 @@ export function ExamSession({ examType, questions, onFinish }: ExamSessionProps)
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogAction onClick={finishExam}>Yes, Finish Exam</AlertDialogAction>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={finishExam}>Yes, Finish Exam</AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
