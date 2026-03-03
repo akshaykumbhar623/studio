@@ -126,6 +126,56 @@
         }
       },
       "required": ["name", "userId", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "Exam Result",
+      "description": "Stores the results of a completed exam for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "ID of the user who took the exam."
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["CSIR", "GATE"]
+        },
+        "finalScore": {
+          "type": "number"
+        },
+        "totalMarks": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "incorrectCount": {
+          "type": "number"
+        },
+        "unansweredCount": {
+          "type": "number"
+        },
+        "subjectBreakdown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": { "type": "string" },
+              "correct": { "type": "number" },
+              "incorrect": { "type": "number" }
+            },
+            "required": ["subject", "correct", "incorrect"]
+          }
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "examType", "finalScore", "totalMarks", "accuracy", "completedAt"]
     }
   },
   "auth": {
@@ -154,6 +204,10 @@
     "/users/{userId}/teamMembers/{memberId}": {
       "schema": { "$ref": "#/entities/TeamMember" },
       "description": "Collection of team members for a user."
+    },
+    "/users/{userId}/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Collection of exam results for a user."
     }
   }
 }

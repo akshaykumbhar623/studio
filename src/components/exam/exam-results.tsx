@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -8,6 +8,8 @@ import type { DetailedExamResult } from '@/app/(app)/exam/page';
 import type { Question } from '@/lib/types';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 import { cn } from '@/lib/utils';
+import { useUser, useFirestore } from '@/firebase';
+import { addExamResult } from '@/firebase/firestore/mutations';
 
 
 interface ExamResultsProps {
@@ -30,6 +32,9 @@ const getNegativeMarks = (question: Question): number => {
 };
 
 export function ExamResults({ results, onRestart }: ExamResultsProps) {
+  const { user } = useUser();
+  const firestore = useFirestore();
+
   const analysis = useMemo(() => {
     let totalMarks = 0;
     let gainedMarks = 0;
@@ -38,8 +43,15 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
     let incorrectCount = 0;
     let unansweredCount = 0;
 
+    const subjectMap: Record<string, { correct: number; incorrect: number }> = {};
+
     results.questions.forEach(q => {
       totalMarks += q.marks;
+      
+      if (!subjectMap[q.subject]) {
+          subjectMap[q.subject] = { correct: 0, incorrect: 0 };
+      }
+      
       const userAnswer = results.answers[q.id];
 
       if (!userAnswer || userAnswer.length === 0) {
@@ -50,15 +62,23 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
         if (isCorrect) {
           correctCount++;
           gainedMarks += q.marks;
+          subjectMap[q.subject].correct++;
         } else {
           incorrectCount++;
           negativeMarks += getNegativeMarks(q);
+          subjectMap[q.subject].incorrect++;
         }
       }
     });
 
     const finalScore = gainedMarks - negativeMarks;
     const accuracy = (correctCount + incorrectCount) > 0 ? (correctCount / (correctCount + incorrectCount)) * 100 : 0;
+    
+    const subjectBreakdown = Object.keys(subjectMap).map(subject => ({
+      subject,
+      correct: subjectMap[subject].correct,
+      incorrect: subjectMap[subject].incorrect,
+    }));
 
     return {
       totalQuestions: results.questions.length,
@@ -66,10 +86,27 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
       incorrectCount,
       unansweredCount,
       totalMarks,
-      finalScore: finalScore.toFixed(2),
-      accuracy: accuracy.toFixed(2),
+      finalScore,
+      accuracy,
+      subjectBreakdown,
     };
   }, [results]);
+
+  useEffect(() => {
+    if (user && analysis && firestore) {
+      addExamResult(firestore, user.uid, {
+        examType: results.examType,
+        finalScore: analysis.finalScore,
+        totalMarks: analysis.totalMarks,
+        accuracy: analysis.accuracy,
+        correctCount: analysis.correctCount,
+        incorrectCount: analysis.incorrectCount,
+        unansweredCount: analysis.unansweredCount,
+        subjectBreakdown: analysis.subjectBreakdown,
+      });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, firestore]);
   
   return (
     <div className="container mx-auto max-w-4xl py-8 space-y-8">
@@ -82,8 +119,8 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
             <CardDescription>Here's how you performed on the {results.examType} mock exam.</CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-2 md:grid-cols-4 divide-x rounded-lg border">
-            <div className="p-4"><p className="text-sm text-muted-foreground">Final Score</p><p className="text-2xl font-bold">{analysis.finalScore}<span className="text-base font-normal text-muted-foreground">/{analysis.totalMarks}</span></p></div>
-            <div className="p-4"><p className="text-sm text-muted-foreground">Accuracy</p><p className="text-2xl font-bold">{analysis.accuracy}%</p></div>
+            <div className="p-4"><p className="text-sm text-muted-foreground">Final Score</p><p className="text-2xl font-bold">{analysis.finalScore.toFixed(2)}<span className="text-base font-normal text-muted-foreground">/{analysis.totalMarks}</span></p></div>
+            <div className="p-4"><p className="text-sm text-muted-foreground">Accuracy</p><p className="text-2xl font-bold">{analysis.accuracy.toFixed(2)}%</p></div>
             <div className="p-4"><p className="text-sm text-muted-foreground">Correct</p><p className="text-2xl font-bold text-green-600">{analysis.correctCount}</p></div>
             <div className="p-4"><p className="text-sm text-muted-foreground">Incorrect</p><p className="text-2xl font-bold text-red-600">{analysis.incorrectCount}</p></div>
         </CardContent>

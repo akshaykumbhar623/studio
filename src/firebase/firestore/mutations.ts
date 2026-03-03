@@ -8,7 +8,7 @@ import {
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
-import type { File, Note, TeamMember } from '@/lib/types';
+import type { File, Note, TeamMember, ExamResult } from '@/lib/types';
 
 export function addFolder(firestore: Firestore, userId: string, name: string) {
   const data = { name, userId, createdAt: serverTimestamp() };
@@ -72,5 +72,21 @@ export function addTeamMember(firestore: Firestore, userId: string, memberData: 
             requestResourceData: data,
             })
         )
+        });
+}
+
+export function addExamResult(firestore: Firestore, userId: string, resultData: Omit<ExamResult, 'userId' | 'completedAt' | 'id'>) {
+    const data = { ...resultData, userId, completedAt: serverTimestamp() };
+    const colRef = collection(firestore, 'users', userId, 'examResults');
+    return addDoc(colRef, data)
+        .catch(error => {
+            errorEmitter.emit(
+                'permission-error',
+                new FirestorePermissionError({
+                    path: colRef.path,
+                    operation: 'create',
+                    requestResourceData: data,
+                })
+            )
         });
 }

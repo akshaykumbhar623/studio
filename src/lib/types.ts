@@ -2,7 +2,7 @@ import type { Timestamp } from 'firebase/firestore';
 
 export type ExamType = "CSIR" | "GATE";
 export type Difficulty = "Easy" | "Medium" | "Hard";
-export type Subject = "Biochemistry" | "Cell Biology" | "Genetics" | "Immunology" | "Microbiology" | "Plant Sciences" | "Animal Physiology";
+export type Subject = "General Aptitude" | "Biochemistry" | "Cell Biology" | "Genetics" | "Immunology" | "Plant Sciences" | "Animal Physiology" | "Evolution" | "Ecology" | "Bioprocess Engineering" | "Recombinant DNA Technology" | "Microbiology";
 export type QuestionTopic = string; // More flexible topic
 export type QuestionType = "MCQ" | "MSQ"; // Multiple Choice, Multiple Select
 export type QuestionPart = "A" | "B" | "C"; // For CSIR
@@ -65,10 +65,10 @@ export interface TeamMember {
 export interface AnalyticsData {
     totalTests: number;
     averageAccuracy: number;
-    strongestSubject: Subject | string;
-    weakestSubject: Subject | string;
+    strongestSubject: string;
+    weakestSubject: string;
     performanceTrend: { date: string; score: number }[];
-    subjectBreakdown: { subject: Subject | string; correct: number; incorrect: number }[];
+    subjectBreakdown: { subject: string; correct: number; incorrect: number }[];
 }
   
 export interface RecentActivity {
@@ -77,4 +77,17 @@ export interface RecentActivity {
     title: string;
     score: number;
     date: string;
+}
+
+export interface ExamResult {
+    userId: string;
+    examType: ExamType;
+    finalScore: number;
+    totalMarks: number;
+    accuracy: number;
+    correctCount: number;
+    incorrectCount: number;
+    unansweredCount: number;
+    subjectBreakdown: { subject: string; correct: number; incorrect: number }[];
+    completedAt: Timestamp;
 }
