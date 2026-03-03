@@ -19,7 +19,7 @@ import { Skeleton } from '../ui/skeleton';
 const formSchema = z.object({
   examType: z.enum(['CSIR', 'GATE']),
   subject: z.enum(["Biochemistry", "Cell Biology", "Genetics", "Immunology"]),
-  numQuestions: z.coerce.number().min(1).max(5),
+  numQuestions: z.coerce.number().min(1).max(20),
   difficulty: z.enum(['Easy', 'Medium', 'Hard']),
   topic: z.string().optional(),
 });
@@ -103,7 +103,7 @@ export function GenerationTab() {
               )} />
               <FormField name="numQuestions" control={form.control} render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Number (1-5)</FormLabel>
+                  <FormLabel>Number (1-20)</FormLabel>
                   <FormControl><Input type="number" {...field} /></FormControl>
                 </FormItem>
               )} />

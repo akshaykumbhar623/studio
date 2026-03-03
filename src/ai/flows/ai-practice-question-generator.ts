@@ -16,7 +16,7 @@ const GeneratePracticeQuestionsInputSchema = z.object({
   topic: z.string().optional().describe('An optional specific topic to generate questions about.'),
   difficulty: z.enum(['Easy', 'Medium', 'Hard']).describe('The difficulty level of the questions.'),
   exampleQuestion: z.string().optional().describe('An optional example question to base new questions on.'),
-  numQuestions: z.number().int().min(1).max(10).default(3).describe('The number of practice questions to generate (1-10).'),
+  numQuestions: z.number().int().min(1).max(20).default(3).describe('The number of practice questions to generate (1-20).'),
 });
 export type GeneratePracticeQuestionsInput = z.infer<typeof GeneratePracticeQuestionsInputSchema>;
 
