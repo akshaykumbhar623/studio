@@ -48,9 +48,9 @@ Based on this data, please perform the following:
 1.  **Identify Weak Areas**: Group the incorrect answers by subject and topic to find recurring patterns.
 2.  **Summarize Performance**: Write a brief, encouraging summary of their performance, highlighting the subjects or topics where they seem to be struggling the most.
 3.  **Create a Study Plan**: Provide a prioritized list of specific topics that the student should focus on. For each topic, suggest key concepts to review.
-4.  **Format the Output**: The entire response must be a single markdown string. Use headings, bullet points, and bold text to structure your analysis clearly.
+4.  **Format the Output**: The analysis must be formatted as a markdown string.
 
-Example Output Structure:
+Example Markdown Structure:
 ### Performance Analysis
 Based on your results, it looks like you have a strong foundation in some areas, but there are a few topics where you could use some focused review...
 
@@ -66,6 +66,7 @@ Here is a prioritized list of topics to focus on:
    - **Concepts to Review**: Positive vs. negative control, the role of inducers and co-repressors, and catabolite repression.
 
 Now, generate the analysis for the provided list of incorrect questions.
+Your response MUST be a valid JSON object with a single key "analysis", where the value is the complete markdown-formatted analysis string.
 `,
 });
 
