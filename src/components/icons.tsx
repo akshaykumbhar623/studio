@@ -22,7 +22,8 @@ import {
   StickyNote,
   UserPlus,
   FolderPlus,
-  FilePlus
+  FilePlus,
+  HelpCircle,
 } from 'lucide-react';
 
 export const Icons = {
@@ -73,4 +74,5 @@ export const Icons = {
   addMember: UserPlus,
   addFolder: FolderPlus,
   addFile: FilePlus,
+  helpCircle: HelpCircle,
 };

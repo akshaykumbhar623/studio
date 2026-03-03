@@ -1,25 +1,58 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Icons } from "@/components/icons";
+'use client';
+
+import { useState } from 'react';
+import type { Question, ExamType } from '@/lib/types';
+import { ExamSetup } from '@/components/exam/exam-setup';
+import { ExamSession } from '@/components/exam/exam-session';
+import { ExamResults } from '@/components/exam/exam-results';
+import { csirQuestions, gateQuestions } from '@/lib/exam-data';
+
+export interface ExamConfig {
+  examType: ExamType;
+}
+
+export interface ExamResult {
+  score: number;
+  total: number;
+  timeTaken: number; // in seconds
+  examType: ExamType;
+}
 
 export default function ExamPage() {
-  return (
-    <div className="flex h-[calc(100vh-10rem)] items-center justify-center">
-      <Card className="w-full max-w-md text-center">
-        <CardHeader>
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-            <Icons.exam className="h-8 w-8 text-primary" />
-          </div>
-          <CardTitle>Exam Mode Coming Soon!</CardTitle>
-          <CardDescription>
-            Get ready to simulate real exam conditions with full-length timed tests.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">
-            This feature is currently under development. Stay tuned for updates!
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
+  const [examConfig, setExamConfig] = useState<ExamConfig | null>(null);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [results, setResults] = useState<ExamResult | null>(null);
+
+  const handleStartExam = (config: ExamConfig) => {
+    setResults(null);
+    setExamConfig(config);
+    if (config.examType === 'CSIR') {
+      setQuestions(csirQuestions);
+    } else {
+      setQuestions(gateQuestions);
+    }
+  };
+
+  const handleFinishExam = (score: number, timeTaken: number) => {
+    if (!examConfig) return;
+    setResults({ score, total: questions.length, timeTaken, examType: examConfig.examType });
+    setExamConfig(null); // Go to results screen
+    setQuestions([]);
+  };
+
+  const handleRestart = () => {
+    setExamConfig(null);
+    setResults(null);
+    setQuestions([]);
+  };
+
+  if (results) {
+    return <ExamResults results={results} onRestart={handleRestart} />;
+  }
+
+  if (examConfig) {
+    return <ExamSession examType={examConfig.examType} questions={questions} onFinish={handleFinishExam} />;
+  }
+
+  return <ExamSetup onStartExam={handleStartExam} />;
 }
