@@ -44,7 +44,7 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
     let correctCount = 0;
     let incorrectCount = 0;
     let unansweredCount = 0;
-    const incorrectQuestions: { questionText: string, subject: string, topic: string }[] = [];
+    const incorrectQuestions: { subject: string, topic: string }[] = [];
 
     results.questions.forEach(q => {
       totalMarks += q.marks;
@@ -62,7 +62,6 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
           incorrectCount++;
           negativeMarks += getNegativeMarks(q);
           incorrectQuestions.push({
-            questionText: q.questionText,
             subject: q.subject,
             topic: q.topic,
           });

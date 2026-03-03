@@ -11,7 +11,6 @@ import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const IncorrectQuestionSchema = z.object({
-  questionText: z.string().describe('The full text of the question that was answered incorrectly.'),
   subject: z.string().describe('The subject of the question (e.g., Biochemistry, Genetics).'),
   topic: z.string().describe('The specific topic of the question (e.g., Enzyme Kinetics, DNA Replication).'),
 });
@@ -34,14 +33,13 @@ const analyzeExamPerformancePrompt = ai.definePrompt({
   name: 'analyzeExamPerformancePrompt',
   input: { schema: ExamAnalysisInputSchema },
   output: { schema: ExamAnalysisOutputSchema },
-  prompt: `You are an expert academic advisor for competitive life science exams like CSIR NET and GATE. A student has just completed a mock exam, and you have been provided with a list of the questions they answered incorrectly.
+  prompt: `You are an expert academic advisor for competitive life science exams like CSIR NET and GATE. A student has just completed a mock exam, and you have been provided with a list of the subjects and topics for the questions they answered incorrectly.
 
 Your task is to analyze this list to identify patterns of weakness and provide actionable feedback.
 
-Here is the list of incorrect questions:
+Here is the list of incorrect topics:
 {{#each incorrectQuestions}}
 - Subject: {{subject}}, Topic: {{topic}}
-  Question: "{{questionText}}"
 {{/each}}
 
 Based on this data, please perform the following:
