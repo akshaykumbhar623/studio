@@ -27,106 +27,6 @@
       },
       "required": ["displayName", "email", "createdAt"]
     },
-    "Folder": {
-      "title": "Folder",
-      "description": "Represents a folder to organize files.",
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Name of the folder."
-        },
-        "userId": {
-          "type": "string",
-          "description": "ID of the user who owns the folder."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp of folder creation."
-        }
-      },
-      "required": ["name", "userId", "createdAt"]
-    },
-    "File": {
-      "title": "File",
-      "description": "Represents a file's metadata.",
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Name of the file."
-        },
-        "userId": {
-          "type": "string",
-          "description": "ID of the user who owns the file."
-        },
-        "folderId": {
-          "type": "string",
-          "description": "ID of the parent folder (optional)."
-        },
-        "size": {
-          "type": "number",
-          "description": "Size of the file in bytes."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp of file creation."
-        }
-      },
-      "required": ["name", "userId", "size", "createdAt"]
-    },
-    "Note": {
-      "title": "Note",
-      "description": "Represents a user's note.",
-      "type": "object",
-      "properties": {
-        "title": {
-          "type": "string",
-          "description": "Title of the note."
-        },
-        "content": {
-          "type": "string",
-          "description": "Content of the note."
-        },
-        "userId": {
-          "type": "string",
-          "description": "ID of the user who owns the note."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp of note creation."
-        }
-      },
-      "required": ["title", "userId", "createdAt"]
-    },
-    "TeamMember": {
-      "title": "Team Member",
-      "description": "Represents a team member added by a user.",
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string",
-          "description": "Name of the team member."
-        },
-        "role": {
-          "type": "string",
-          "description": "Role of the team member (optional)."
-        },
-        "userId": {
-          "type": "string",
-          "description": "ID of the user who added this member."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Timestamp of when the member was added."
-        }
-      },
-      "required": ["name", "userId", "createdAt"]
-    },
     "ExamResult": {
       "title": "Exam Result",
       "description": "Stores the results of a completed exam for a user.",
@@ -188,22 +88,6 @@
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
       "description": "Stores user profile data."
-    },
-    "/users/{userId}/folders/{folderId}": {
-      "schema": { "$ref": "#/entities/Folder" },
-      "description": "Collection of folders for a user."
-    },
-    "/users/{userId}/files/{fileId}": {
-      "schema": { "$ref": "#/entities/File" },
-      "description": "Collection of files for a user."
-    },
-    "/users/{userId}/notes/{noteId}": {
-      "schema": { "$ref": "#/entities/Note" },
-      "description": "Collection of notes for a user."
-    },
-    "/users/{userId}/teamMembers/{memberId}": {
-      "schema": { "$ref": "#/entities/TeamMember" },
-      "description": "Collection of team members for a user."
     },
     "/users/{userId}/examResults/{resultId}": {
       "schema": { "$ref": "#/entities/ExamResult" },

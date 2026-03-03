@@ -34,34 +34,6 @@ export interface UserProfile {
   createdAt: Timestamp;
 }
 
-export interface Folder {
-  name: string;
-  userId: string;
-  createdAt: Timestamp;
-}
-
-export interface File {
-  name: string;
-  userId: string;
-  folderId?: string;
-  size: number;
-  createdAt: Timestamp;
-}
-
-export interface Note {
-  title: string;
-  content?: string;
-  userId: string;
-  createdAt: Timestamp;
-}
-
-export interface TeamMember {
-  name: string;
-  role?: string;
-  userId: string;
-  createdAt: Timestamp;
-}
-
 export interface AnalyticsData {
     totalTests: number;
     averageAccuracy: number;

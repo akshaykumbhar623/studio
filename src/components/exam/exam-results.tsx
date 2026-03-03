@@ -134,7 +134,10 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
 
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="review">
-          <AccordionTrigger className="text-lg font-semibold">Review Your Answers</AccordionTrigger>
+          <AccordionTrigger className="text-lg font-semibold">
+            <Icons.book className="mr-2 h-5 w-5" />
+            View Detailed Answer Review
+          </AccordionTrigger>
           <AccordionContent>
             <div className="space-y-6 mt-4">
               {results.questions.map((q, index) => {
@@ -146,7 +149,10 @@ export function ExamResults({ results, onRestart }: ExamResultsProps) {
                   <Card key={q.id} className={cn(isUnanswered ? '' : (isCorrect ? 'border-green-400' : 'border-red-400'))}>
                     <CardHeader>
                       <CardTitle className="text-base">Question {index + 1}: {q.questionText}</CardTitle>
-                      <CardDescription>Your answer: {isUnanswered ? 'Not Answered' : userAnswer.join(', ')} | Correct Answer: {q.correctAnswer.join(', ')}</CardDescription>
+                      <div className="text-sm text-muted-foreground space-y-1 pt-2">
+                        <p><strong>Your answer:</strong> {isUnanswered ? 'Not Answered' : userAnswer.join(', ')}</p>
+                        <p><strong>Correct Answer:</strong> {q.correctAnswer.join(', ')}</p>
+                      </div>
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-muted-foreground">{q.explanation}</p>
