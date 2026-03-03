@@ -113,8 +113,11 @@ export default function LoginPage() {
         <CardHeader className="text-center">
            <div className="flex items-center gap-2 justify-center mb-2">
             <Icons.logo className="h-8 w-8 text-primary" />
-            <div className="text-2xl font-bold tracking-tighter">
-              BioRanker
+            <div>
+              <div className="text-2xl font-bold tracking-tighter">
+                BioRanker
+              </div>
+              <div className="text-xs text-muted-foreground">By Vakratunda Enterprises</div>
             </div>
           </div>
           <CardTitle className="text-2xl">Login</CardTitle>

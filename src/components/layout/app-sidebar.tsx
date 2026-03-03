@@ -41,8 +41,11 @@ export function AppSidebar() {
       <SidebarHeader className="border-b">
         <div className="flex items-center gap-2 py-2">
           <Icons.logo className="h-8 w-8 text-primary" />
-          <div className="text-xl font-semibold tracking-tighter">
-            BioRanker
+          <div>
+            <div className="text-xl font-semibold tracking-tighter">
+              BioRanker
+            </div>
+            <div className="text-xs text-muted-foreground">By Vakratunda Enterprises</div>
           </div>
         </div>
       </SidebarHeader>
