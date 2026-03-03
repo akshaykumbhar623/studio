@@ -1,0 +1,621 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Stores profile information and preferences for registered users (students and admins) of the BioRanker application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity (Firebase Auth UID)."
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for authentication and contact.",
+          "format": "email"
+        },
+        "mobile": {
+          "type": "string",
+          "description": "The user's mobile number, optional for registration."
+        },
+        "examPreference": {
+          "type": "string",
+          "description": "The user's preferred exam type (e.g., CSIR NET Life Sciences, GATE Biotechnology).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preparationLevel": {
+          "type": "string",
+          "description": "The user's self-declared level of preparation."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user within the application (e.g., Student, Admin).",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "examPreference",
+        "createdAt",
+        "role"
+      ]
+    },
+    "Question": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Question",
+      "type": "object",
+      "description": "Stores the details of a single multiple-choice question for exam preparation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Question entity."
+        },
+        "examType": {
+          "type": "string",
+          "description": "The type of exam the question is relevant to.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject": {
+          "type": "string",
+          "description": "The broad subject area of the question (e.g., Biology, Chemistry)."
+        },
+        "topic": {
+          "type": "string",
+          "description": "The specific topic within the subject to which the question belongs."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The difficulty level of the question.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "questionText": {
+          "type": "string",
+          "description": "The main text or stem of the multiple-choice question."
+        },
+        "optionA": {
+          "type": "string",
+          "description": "Text for option A of the multiple-choice question."
+        },
+        "optionB": {
+          "type": "string",
+          "description": "Text for option B of the multiple-choice question."
+        },
+        "optionC": {
+          "type": "string",
+          "description": "Text for option C of the multiple-choice question."
+        },
+        "optionD": {
+          "type": "string",
+          "description": "Text for option D of the multiple-choice question."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "description": "The identifier of the correct option (e.g., 'A', 'B', 'C', 'D').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "explanation": {
+          "type": "string",
+          "description": "A detailed explanation for the correct answer, helping users understand the concept."
+        },
+        "tags": {
+          "type": "array",
+          "description": "An array of keywords or tags associated with the question for categorization and search.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceReference": {
+          "type": "string",
+          "description": "Reference to the original source material or textbook for the question."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the question was added to the database.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "examType",
+        "subject",
+        "topic",
+        "difficulty",
+        "questionText",
+        "optionA",
+        "optionB",
+        "optionC",
+        "optionD",
+        "correctAnswer",
+        "explanation",
+        "createdAt"
+      ]
+    },
+    "Test": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Test",
+      "type": "object",
+      "description": "Defines the configuration and metadata for a specific test or quiz template (e.g., quiz mode settings or exam mode template).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Test configuration entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The name or title of the test (e.g., 'CSIR NET Mock Exam 1', 'Biology Quiz - Cell Structure')."
+        },
+        "examType": {
+          "type": "string",
+          "description": "The type of exam this test configuration is designed for.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "description": "The mode of the test (e.g., Quiz Mode, Exam Simulation Mode).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "The total duration for Exam Simulation Mode tests, in minutes."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "The fixed number of questions included in this test configuration."
+        },
+        "negativeMarkingEnabled": {
+          "type": "boolean",
+          "description": "Indicates whether negative marking is applied for this test."
+        },
+        "negativeMarkingRatio": {
+          "type": "number",
+          "description": "The ratio for negative marking (e.g., 0.25 for 1/4th deduction)."
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Reference to the User who created or configured this test. (Relationship: User 1:N Test)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the test configuration was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "examType",
+        "mode",
+        "totalQuestions",
+        "negativeMarkingEnabled",
+        "createdByUserId",
+        "createdAt"
+      ]
+    },
+    "TestAttempt": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TestAttempt",
+      "type": "object",
+      "description": "Records a user's attempt at a quiz or exam, including overall results and references to individual question outcomes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the TestAttempt entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who attempted this test. (Relationship: User 1:N TestAttempt)"
+        },
+        "testId": {
+          "type": "string",
+          "description": "Reference to the Test configuration used for this attempt. Optional if it's an ad-hoc quiz. (Relationship: Test 1:N TestAttempt)"
+        },
+        "examType": {
+          "type": "string",
+          "description": "The exam type selected for this specific attempt.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "description": "The mode in which the test was attempted (Quiz or Exam Simulation).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selectedSubject": {
+          "type": "string",
+          "description": "The subject chosen by the user for this attempt (primarily for Quiz Mode)."
+        },
+        "selectedTopic": {
+          "type": "string",
+          "description": "The topic chosen by the user for this attempt (primarily for Quiz Mode)."
+        },
+        "numberOfQuestions": {
+          "type": "number",
+          "description": "The total number of questions presented in this attempt."
+        },
+        "attemptQuestionResultIds": {
+          "type": "array",
+          "description": "An array of IDs referencing individual AttemptQuestionResult entities for this attempt. (Relationship: TestAttempt 1:N AttemptQuestionResult)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "totalScore": {
+          "type": "number",
+          "description": "The final score achieved by the user in this attempt."
+        },
+        "accuracyPercentage": {
+          "type": "number",
+          "description": "The percentage of correct answers in this attempt."
+        },
+        "correctCount": {
+          "type": "number",
+          "description": "The total number of questions answered correctly."
+        },
+        "incorrectCount": {
+          "type": "number",
+          "description": "The total number of questions answered incorrectly."
+        },
+        "negativeMarksDeducted": {
+          "type": "number",
+          "description": "Total marks deducted due to negative marking in this attempt."
+        },
+        "timeSpentTotalSeconds": {
+          "type": "number",
+          "description": "The total time spent by the user on this attempt, in seconds."
+        },
+        "submissionDateTime": {
+          "type": "string",
+          "description": "Timestamp indicating when the test attempt was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "examType",
+        "mode",
+        "numberOfQuestions",
+        "attemptQuestionResultIds",
+        "totalScore",
+        "accuracyPercentage",
+        "correctCount",
+        "incorrectCount",
+        "negativeMarksDeducted",
+        "timeSpentTotalSeconds",
+        "submissionDateTime"
+      ]
+    },
+    "AttemptQuestionResult": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AttemptQuestionResult",
+      "type": "object",
+      "description": "Stores the specific outcome and user interaction for a single question within a test attempt.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AttemptQuestionResult entity."
+        },
+        "testAttemptId": {
+          "type": "string",
+          "description": "Reference to the TestAttempt this question result belongs to. (Relationship: TestAttempt 1:N AttemptQuestionResult)"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to the Question that was attempted. (Relationship: Question 1:N AttemptQuestionResult)"
+        },
+        "userAnswer": {
+          "type": "string",
+          "description": "The option chosen by the user for this question (e.g., 'A', 'B', 'C', 'D').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Indicates whether the user's answer was correct."
+        },
+        "timeSpentOnQuestionSeconds": {
+          "type": "number",
+          "description": "The time spent by the user on this specific question, in seconds."
+        },
+        "markedForReview": {
+          "type": "boolean",
+          "description": "Indicates if the user marked this question for review during the test."
+        }
+      },
+      "required": [
+        "id",
+        "testAttemptId",
+        "questionId",
+        "userAnswer",
+        "isCorrect",
+        "timeSpentOnQuestionSeconds",
+        "markedForReview"
+      ]
+    },
+    "Analytics": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Analytics",
+      "type": "object",
+      "description": "Aggregates and stores a user's overall performance statistics across all their test attempts.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Analytics entity. Often matches the userId for a 1:1 relationship."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User whose analytics this record represents. (Relationship: User 1:1 Analytics)"
+        },
+        "totalTests": {
+          "type": "number",
+          "description": "The total number of tests or quizzes attempted by the user."
+        },
+        "averageAccuracy": {
+          "type": "number",
+          "description": "The average accuracy percentage across all of the user's attempts."
+        },
+        "strongestSubject": {
+          "type": "string",
+          "description": "The subject where the user typically performs best."
+        },
+        "weakestSubject": {
+          "type": "string",
+          "description": "The subject where the user typically performs worst."
+        },
+        "improvementTrend": {
+          "type": "string",
+          "description": "A qualitative or quantitative indicator of the user's performance trend over time."
+        },
+        "averageTimePerQuestionSeconds": {
+          "type": "number",
+          "description": "The average time spent by the user per question across all attempts, in seconds."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "Timestamp indicating the last time this analytics record was updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "totalTests",
+        "averageAccuracy",
+        "lastUpdated"
+      ]
+    },
+    "Report": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Report",
+      "type": "object",
+      "description": "Stores user-submitted reports, such as incorrect questions, bugs, or general feedback.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Report entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who submitted this report. (Relationship: User 1:N Report)"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to the Question being reported, if the report pertains to a specific question. (Relationship: Question 1:N Report)"
+        },
+        "issueDescription": {
+          "type": "string",
+          "description": "A detailed description of the reported issue or feedback."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current processing status of the report (e.g., 'Pending', 'Reviewed', 'Resolved').",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the report was submitted.",
+          "format": "date-time"
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal notes added by an administrator during the review process."
+        },
+        "resolvedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the report was marked as resolved.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "issueDescription",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores profile information and preferences for individual users (students and admins). Access is restricted to the user themselves and administrators. Includes the user's 'role' for application-level authorization checks. The userId in the path enables simple, path-based authorization.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/admin_roles/{adminUid}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Dedicated collection to store the UIDs of users who have administrator privileges. Used for Role-Based Access Control (DBAC) via existence checks in security rules (get().exists()), ensuring authorization independence from user profile data. Only contains the admin's UID as the document ID.",
+          "params": [
+            {
+              "name": "adminUid",
+              "description": "The unique Firebase Authentication UID of an administrator."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/questions/{questionId}",
+        "definition": {
+          "entityName": "Question",
+          "schema": {
+            "$ref": "#/backend/entities/Question"
+          },
+          "description": "Centralized collection for all multiple-choice questions. All authenticated students have read-only access. Only administrators have create, update, and delete access. Designed for QAP-compliant list operations for students (e.g., filtering by examType, subject).",
+          "params": [
+            {
+              "name": "questionId",
+              "description": "The unique identifier for a specific question."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tests/{testId}",
+        "definition": {
+          "entityName": "Test",
+          "schema": {
+            "$ref": "#/backend/entities/Test"
+          },
+          "description": "Stores configurations and metadata for quiz and exam templates. All authenticated students have read-only access to view test options. Only administrators have create, update, and delete access. Designed for QAP-compliant list operations for students.",
+          "params": [
+            {
+              "name": "testId",
+              "description": "The unique identifier for a specific test configuration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/testAttempts/{testAttemptId}",
+        "definition": {
+          "entityName": "TestAttempt",
+          "schema": {
+            "$ref": "#/backend/entities/TestAttempt"
+          },
+          "description": "Records a user's individual attempt at a test or quiz. This subcollection is strictly owned by the parent user. The userId in the path ensures authorization independence; only the authenticated user can read/write their own attempts. Includes denormalized 'userId' in the path for robust ownership rules and QAP-compliant list operations.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user who made the attempt."
+            },
+            {
+              "name": "testAttemptId",
+              "description": "The unique identifier for a specific test attempt."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/testAttempts/{testAttemptId}/attemptQuestionResults/{attemptQuestionResultId}",
+        "definition": {
+          "entityName": "AttemptQuestionResult",
+          "schema": {
+            "$ref": "#/backend/entities/AttemptQuestionResult"
+          },
+          "description": "Stores the specific outcome and user interaction for a single question within a particular test attempt. This is a nested subcollection, inheriting ownership from its ancestral 'userId' path segment, ensuring authorization independence for each question result.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user who made the attempt."
+            },
+            {
+              "name": "testAttemptId",
+              "description": "The unique identifier for the parent test attempt."
+            },
+            {
+              "name": "attemptQuestionResultId",
+              "description": "The unique identifier for the result of a specific question within an attempt."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/analytics",
+        "definition": {
+          "entityName": "Analytics",
+          "schema": {
+            "$ref": "#/backend/entities/Analytics"
+          },
+          "description": "Stores aggregated performance statistics for a specific user. This is a 1:1 subcollection under the user's path, providing clear ownership and authorization independence. Only the owning user can read/write their analytics, enabling QAP-compliant get operations.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique Firebase Authentication UID of the user whose analytics are stored."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reports/{reportId}",
+        "definition": {
+          "entityName": "Report",
+          "schema": {
+            "$ref": "#/backend/entities/Report"
+          },
+          "description": "Stores user-submitted reports (feedback, incorrect questions). Users can create and read/update their own reports, while administrators have full read/write access to all reports. Includes denormalized 'userId' for authorization independence, allowing QAP-compliant listing and filtering by the submitting user.",
+          "params": [
+            {
+              "name": "reportId",
+              "description": "The unique identifier for a specific report."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and debuggable, strictly adhering to the core design principles and mandates. Authorization Independence, Clarity of Intent, DBAC, QAPs, and Invariants are prioritized.\n\n**Authorization Independence:** This is achieved primarily through two mechanisms:\n1.  **Path-Based Ownership:** For all user-specific and user-nested data (e.g., `/users/{userId}/testAttempts`, `/users/{userId}/testAttempts/{testAttemptId}/attemptQuestionResults`, `/users/{userId}/analytics`), the `userId` is explicitly embedded as a wildcard in the path. This allows security rules to evaluate `request.auth.uid == userId` directly, without needing to perform `get()` calls to parent documents or other collections. This ensures atomic operations and simplifies rule debugging. For instance, an `AttemptQuestionResult` document's access is solely determined by the `userId` in its ancestral path, not by looking up the `TestAttempt` document it belongs to.\n2.  **Denormalized Authorization Fields:** For the `/reports/{reportId}` collection, although reports are global for admin review, each report document includes a `userId` field. This denormalization allows individual users to `read` or `update` their *own* reports by checking `request.auth.uid == resource.data.userId`, again avoiding `get()` calls on other collections for user-specific access. Admin authorization is managed via a separate `/admin_roles/{adminUid}` collection, allowing `get(/admin_roles/$(request.auth.uid)).exists()` checks that are independent of user profile data.\n\n**QAPs (Rules are not Filters):** The structure facilitates QAP-compliant `list` operations:\n1.  **Structural Segregation:** Collections like `/questions` and `/tests` are designed with a homogeneous security posture: they are universally readable by all authenticated students and writable only by administrators. This allows students to perform `list` queries (e.g., `db.collection('questions').where('examType', '==', 'CSIR NET')`) directly, as the security rules simply grant `read` access to all documents within these collections for authenticated users. The rules don't need to filter results; the client query filters on data that all users are authorized to see.\n2.  **Path-Based Security:** For user-owned subcollections (e.g., `/users/{userId}/testAttempts`), `list` operations are inherently QAP-compliant. A user can only list documents within their *own* `/users/{request.auth.uid}/testAttempts` subcollection. The `userId` in the path ensures that only authorized documents are accessible, and the `list` operation will only return documents that the user is authorized to read based on that path segment.\n3.  **Field-Based Filtering:** For collections like `/reports`, users can `list` their own reports by querying on the `userId` field (`db.collection('reports').where('userId', '==', request.auth.uid)`). The security rule would check `request.auth.uid == resource.data.userId`, effectively allowing reads only for documents matching the user's UID. This is QAP-compliant because the client explicitly requests specific, authorized data, and the rule enforces that authorization on the data field.\n\n**Structural Segregation:**\n*   User-specific data (`TestAttempt`, `AttemptQuestionResult`, `Analytics`) is strictly nested under `/users/{userId}` to enforce private ownership.\n*   Global, student-readable content (`Questions`, `Tests`) resides in top-level collections.\n*   Admin roles are separated into `/admin_roles` for clear distinction and focused security rules.\n*   Reports are a shared collection but use denormalized `userId` for user-specific access while allowing global admin access.\n\nThis design minimizes rule complexity, improves debuggability, and enhances security by avoiding common pitfalls like `get()` dependencies and rules acting as filters."
+  }
+}
