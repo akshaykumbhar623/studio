@@ -56,3 +56,20 @@ export interface TeamMember {
   userId: string;
   createdAt: Timestamp;
 }
+
+export interface AnalyticsData {
+    totalTests: number;
+    averageAccuracy: number;
+    strongestSubject: Subject | string;
+    weakestSubject: Subject | string;
+    performanceTrend: { date: string; score: number }[];
+    subjectBreakdown: { subject: Subject | string; correct: number; incorrect: number }[];
+}
+  
+export interface RecentActivity {
+    id: string;
+    type: 'quiz' | 'exam';
+    title: string;
+    score: number;
+    date: string;
+}
